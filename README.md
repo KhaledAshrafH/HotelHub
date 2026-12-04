@@ -32,11 +32,11 @@ The code follows a layered architecture (controller → service → repository) 
 - **Authentication**: register as guest, staff or admin, log in and log out. Tokens are persisted and revoked on logout, and passwords are hashed.
 - **Role-based authorisation** with Spring Security and `@PreAuthorize` (for example, only admins manage hotels and users).
 - **Hotel chains and hotels**: create, update, search, and a *hotels near me* endpoint.
-- **Rooms and room types**: CRUD, plus price and status updates (available, booked, and so on).
+- **Rooms and room types**: create, list, update and delete, plus price and status updates (`AVAILABLE`, `BOOKED`, `MAINTENANCE`). Only staff of the room's own hotel can change a room.
 - **Amenities**: create amenities, assign them to hotels or rooms, and an admin approval flow.
 - **Room bookings**: create, view, update and cancel. Guests can list their own bookings.
 - **Event spaces**: event-space bookings and attendee management.
-- **Notifications**: stored in-app and also sent by **e-mail** (Spring Mail over SMTP).
+- **Notifications**: stored in-app and also sent by **e-mail** (Spring Mail over SMTP). For now every e-mail goes to a fixed test address (`// for test only` in `EmailNotificationServiceImpl`). Switch to the commented-out line above it to e-mail each user.
 - **Global exception handling** with domain-specific exceptions (`BookingException`, `RoomNotFoundException`, and others).
 - **Interactive API docs** with springdoc / Swagger UI.
 - A domain model ready for **payments, discounts, invoices and reviews**.
@@ -45,9 +45,9 @@ The code follows a layered architecture (controller → service → repository) 
 
 | Role | Can do |
 |---|---|
-| **Guest** | Register, search hotels and rooms, book, view and cancel own bookings, receive notifications |
-| **Staff** | View bookings for operations, update room availability and status |
-| **Admin** | Manage chains, hotels, rooms, amenities and users, approve amenities |
+| **Guest** | Register, search hotels and rooms, book rooms, view, update and cancel own bookings, receive notifications |
+| **Staff** | Manage the rooms of their own hotel (update details, price and status, delete), create amenities and assign them to their hotel or rooms, view their hotel's bookings |
+| **Admin** | Create, update and delete hotels, list all users and bookings, create amenities and approve them |
 
 ## 🔌 API Overview
 
