@@ -1,156 +1,143 @@
+<div align="center">
+
+<img src="assets/readme-cover.webp" alt="HotelHub cover" width="100%" />
+
 # HotelHub
-<br>
-<p align="center" margin="auto">
-    <kbd>
-<img align="center" 
-            src="https://github.com/KhaledAshrafH/HotelHub/blob/main/hotelhub_cover.png"
-            alt="KhaledAshrafH"  height="280" style="border-radius: 20px;"/>
-    </kbd>
-  </p>
- <h1 align="center"></h1>
 
-HotelHub is an advanced hotel booking management system designed to facilitate seamless booking of accommodations and event spaces. This web application aims to simplify the hotel management process by providing distinct functionalities for various user roles including Guests, Admins, and Staff. The system is built with a focus on security, usability, and scalability, making it suitable for both small boutique hotels and large hotel chains.
+**Secure REST API for hotel chains: rooms, bookings, event spaces, amenities and notifications.**
 
- 
-## Features
+<p>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white" alt="Spring Security" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/MapStruct-B03A2E?style=for-the-badge" alt="MapStruct" />
+</p>
 
-- **User Roles:** The system understands different roles and grants specific functionalities tailored to Guests, Admins, and Staff. Guests can book rooms and view their reservations, Admins can oversee and     manage the entire system, while Staff can handle daily operations and customer inquiries.
-- **Booking Management:** Allows guests to make, view, modify, and cancel room and event space bookings seamlessly. It provides calendar views of availability and has a user-friendly interface to streamline the reservation process.
-- **Notification System:** The application keeps users informed by notifying them about booking status changes, promotional offers, and other important updates through real-time notifications.
-- **User Management:** Admins have the ability to manage user accounts, roles, and permissions to ensure appropriate access to different functionalities. This helps in maintaining data integrity and security.
-- **Robust Security:** Integrated with Spring Security, employing JSON Web Tokens (JWT) for safe and secure authentication, ensuring that user data is protected.
-- **Database Management:** Efficient use of MySQL for relational data management, ensuring reliable storage, retrieval, and integrity of data relating to bookings, user accounts, and hotel resources.
-- **API Documentation:** Automatically generated API documentation using SpringDoc OpenAPI, allowing developers to easily understand and integrate with the backend services.
-- **Email Notifications:** Configured to send automated email notifications for booking confirmations, reminders, and updates, enhancing the user experience by keeping them informed.
+<a href="https://github.com/KhaledAshrafH/HotelHub/issues"><b>Report an Issue</b></a>
 
-### Possible Improvements
+</div>
 
-- **Multi-Language Support** 
-- **Advanced Analytics Dashboard for Admins** 
-- **Chatbot for Customer Support** 
-- **Loyalty Program Integration** 
-- **Integration with Third-Party Services** 
-- **Automated Backup System**  
+---
 
-## User Roles Overview
-1. **Guests:**
-   - Create and manage their profiles
-   - Search for available accommodations 
-   - Make online reservations
-   - Receive booking confirmations via email
-   - Cancel or modify existing bookings
-  
-2. **Admins:**
-   - Oversee the entire hotel management system
-   - Manage user accounts and their roles
-   - Configure hotel policies, rates, and promotional offers
-   - Generate reports on bookings, revenues, and user activities
+## 📖 About
 
-3. **Staff:**
-   - Access booking details for operational purposes
-   - Handle inquiries and support requests
-   - Assist guests with check-ins and check-outs
-   - Update room availability status
+**HotelHub** is a Spring Boot backend for running hotels and hotel chains. It covers chains, hotels, rooms and room types, amenities, room bookings and event-space bookings. Each user role (**Guest**, **Staff**, **Admin**) gets its own capabilities, and access is protected with stateless JWT authentication.
 
-     
-## Technologies Used
+The code follows a layered architecture (controller → service → repository) with DTOs and MapStruct mappers, so entities never leak out of the API.
 
-- **Backend:** Spring Boot, Spring Data JPA
-- **Database:** MySQL
-- **Security:** Spring Security, JWT
-- **Validation:** Spring Boot Validation
-- **Email Services:** Spring Boot Starter Mail
-- **Testing:** Spring Test
-- **Mapping:** MapStruct
-- **Documentation:** SpringDoc OpenAPI Starter
+## ✨ Features
 
-## Architectural Overview
+- **Authentication**: register as guest, staff or admin, log in and log out. Tokens are persisted and revoked on logout, and passwords are hashed.
+- **Role-based authorisation** with Spring Security and `@PreAuthorize` (for example, only admins manage hotels and users).
+- **Hotel chains and hotels**: create, update, search, and a *hotels near me* endpoint.
+- **Rooms and room types**: CRUD, plus price and status updates (available, booked, and so on).
+- **Amenities**: create amenities, assign them to hotels or rooms, and an admin approval flow.
+- **Room bookings**: create, view, update and cancel. Guests can list their own bookings.
+- **Event spaces**: event-space bookings and attendee management.
+- **Notifications**: stored in-app and also sent by **e-mail** (Spring Mail over SMTP).
+- **Global exception handling** with domain-specific exceptions (`BookingException`, `RoomNotFoundException`, and others).
+- **Interactive API docs** with springdoc / Swagger UI.
+- A domain model ready for **payments, discounts, invoices and reviews**.
 
-The project follows a clean architecture model featuring multiple layers, ensuring a well-organized codebase and separation of concerns:
+## 👥 Roles
 
-- **Controller Layer:** Responsible for handling incoming HTTP requests and delegating them to the appropriate service layer for processing.
-- **Service Layer:** Encapsulates the business logic, managing data transfers between the controller and the repository layer, and performing necessary validations.
-- **Repository Layer:** Responsible for interacting with the MySQL database through Spring Data JPA, performing CRUD operations on entities.
-- **Model Layer:** Contains the data structures, including both DTOs and entities, that the application will use throughout its execution.
+| Role | Can do |
+|---|---|
+| **Guest** | Register, search hotels and rooms, book, view and cancel own bookings, receive notifications |
+| **Staff** | View bookings for operations, update room availability and status |
+| **Admin** | Manage chains, hotels, rooms, amenities and users, approve amenities |
 
+## 🔌 API Overview
 
-### Project Structure
+| Resource | Base path |
+|---|---|
+| Auth | `/api/v1/auth` (`/register/{guest\|staff\|admin}`, `/login`, `/logout`) |
+| Users | `/api/v1/users` |
+| Hotel chains | `/api/v1/hotel-chains` |
+| Hotels | `/api/v1/hotels` (`/search`, `/search/near-me`, `/{hotelId}/events/...`) |
+| Rooms & amenities | `/api/v1/rooms`, `/api/v1/hotels/{hotelId}/rooms`, `/api/v1/amenities` |
+| Bookings | `/api/v1/bookings` |
+| Notifications | `/api/v1/notifications` |
+
+The full, interactive reference is at **`/swagger-ui/index.html`** once the app is running.
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|---|---|
+| **Language** | Java 17 |
+| **Framework** | Spring Boot 3.3 (Web, Validation, Mail) |
+| **Security** | Spring Security, JWT (jjwt 0.11), Role-based access control |
+| **Persistence** | Spring Data JPA, Hibernate, MySQL |
+| **Mapping & boilerplate** | MapStruct, Lombok |
+| **API docs** | springdoc-openapi (Swagger UI) |
+| **Build** | Maven |
+
+## 📁 Project Structure
+
+```text
+src/main/java/com/khalouda/hotelhub
+├── config/        # security, application & logout configuration
+├── controller/    # REST controllers
+├── exception/     # custom exceptions + global handler
+├── filter/        # JWT authentication filter
+├── model/
+│   ├── dto/       # request / response DTOs
+│   ├── entity/    # JPA entities (Hotel, Room, Booking, EventSpace, Payment, …)
+│   ├── enums/     # BookingStatus, RoomStatus, UserRole, …
+│   └── mapper/    # MapStruct mappers
+├── repository/    # Spring Data JPA repositories
+├── service/       # business logic (+ impl/)
+└── util/          # JwtTokenUtil
 ```
-      HotelHub
-      ├── src
-      │   ├── main
-      │   │   ├── java
-      │   │   │   └── hotelhub 
-      │   │   │           ├── config <-- Configuration files
-      │   │   │           ├── controller <--  RESTful controllers
-      │   │   │           ├── exception <-- Custom exception classes
-      │   │   │           ├── filter  <-- JWT filtering classes for security
-      │   │   │           ├── model <-- Core data models
-      │   │   │           │   ├── dto <-- Data transfer objects (DTOs)
-      │   │   │           │   ├── entity <-- Entites of project's database
-      │   │   │           │   ├── enums <-- Enumeration classes for various data types
-      │   │   │           │   └── mapper <-- Mappers for converting between entities and DTOs
-      │   │   │           ├── repository <-- Data access layer interfaces
-      │   │   │           ├── service <-- Business logic layer
-      │   │   │           └── util <-- Utility classes
-      │   │   └── resources
-      │   │       ├── application.properties <-- Configuration properties
-      │   │       └── static
-      │   └── test
-      ├── .gitignore
-      ├── pom.xml
-      └── README.md
- ```
 
-## Installation
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java Development Kit (JDK) 11 or higher
-- Maven 3.6.0 or higher
-- MySQL Server
+- JDK 17+
+- Maven 3.6+
+- MySQL 8
 
-### Steps
+### 1. Clone
 
-1. **Clone the Repository**
- ```bash
-   git clone https://github.com/KhaledAshrafH/HotelHub.git
-   cd HotelHub
+```bash
+git clone https://github.com/KhaledAshrafH/HotelHub.git
+cd HotelHub
 ```
 
-2. Set Up Database
-Create a MySQL database named hotelhub and update the application.properties file with your database credentials:
+### 2. Configure
 
-```
-spring.datasource.url=jdbc:mysql://localhost:3306/hotelhub
-spring.datasource.username=root
-spring.datasource.password=
+Create a MySQL database called `hotelhub_db`, then set your own credentials in `src/main/resources/application.properties`. Better still, supply them as environment variables:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/hotelhub_db
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+
+security.jwt.secret-key=${JWT_SECRET}
+spring.mail.username=${MAIL_USERNAME}
+spring.mail.password=${MAIL_APP_PASSWORD}
 ```
 
-3. Build the Project
-Use Maven to build the project:
-```
-mvn clean install
-```
+### 3. Run
 
-4. Run the Application
-Start the application using:
-```
+```bash
 mvn spring-boot:run
 ```
 
-The application starts on
-```
-http://localhost:8009
-```
+The API starts on **<http://localhost:8009>**. Swagger UI is at <http://localhost:8009/swagger-ui/index.html>.
 
-## API Documentation
-Access the API documentation at [http://localhost:8009/api/docs](http://localhost:8009/api/docs) to explore all available endpoints, their methods, and the required parameters, allowing for easy integration and testing.
+## 📄 License
 
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+---
 
-## Acknowledgments
-Special thanks to all contributors and open-source libraries that made this project possible. Your support and dedication do not go unnoticed. Happy coding!
-
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
